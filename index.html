@@ -294,6 +294,34 @@
         .disclaimer-content p {
             color: #94a3b8;
             font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* Professional Disclaimer */
+        .professional-disclaimer {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .professional-disclaimer h4 {
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .professional-disclaimer p {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .professional-disclaimer p:last-child {
+            margin-bottom: 0;
         }
 
         /* Footer Text */
@@ -530,115 +558,6 @@
             margin-top: 8px;
         }
 
-        /* Captcha */
-        .captcha-container {
-            background: linear-gradient(to bottom, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
-            border-radius: 8px;
-            padding: 24px 16px;
-            border: 1px solid rgba(71, 85, 105, 0.5);
-        }
-
-        .captcha-title {
-            color: white;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 16px;
-        }
-
-        .wave-container {
-            background: linear-gradient(to bottom, rgba(20, 184, 166, 0.2), rgba(15, 23, 42, 0.5));
-            border-radius: 8px;
-            padding: 24px 16px;
-            margin-bottom: 16px;
-            position: relative;
-            overflow: hidden;
-            min-height: 120px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .wave-bg {
-            position: absolute;
-            opacity: 0.2;
-            width: 100%;
-            height: 100%;
-        }
-
-        .slider-container {
-            position: relative;
-            width: 100%;
-            height: 64px;
-            background: rgba(51, 65, 85, 0.3);
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            z-index: 10;
-        }
-
-        .slider-handle {
-            position: absolute;
-            left: 32px;
-            width: 80px;
-            height: 64px;
-            background: linear-gradient(to bottom, #334155, #1e293b);
-            border: 2px solid #475569;
-            border-radius: 8px;
-            cursor: grab;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.1s;
-        }
-
-        .slider-handle:active {
-            cursor: grabbing;
-        }
-
-        .play-btn {
-            width: 56px;
-            height: 56px;
-            background: linear-gradient(to bottom, #14b8a6, #0d9488);
-            border: none;
-            border-radius: 50%;
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 16px auto;
-            transition: all 0.2s;
-        }
-
-        .play-btn:hover {
-            background: linear-gradient(to bottom, #0d9488, #0f766e);
-        }
-
-        .play-btn-icon {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        .captcha-credit {
-            text-align: center;
-            color: #64748b;
-            font-size: 12px;
-        }
-
-        .captcha-credit .brand {
-            color: #14b8a6;
-        }
-
-        .error-message {
-            background: rgba(127, 29, 29, 0.3);
-            border: 1px solid rgba(159, 18, 57, 0.5);
-            border-radius: 8px;
-            padding: 12px;
-            color: #fca5a5;
-            font-size: 14px;
-        }
-
         /* Task Screen */
         .task-card {
             background: linear-gradient(to bottom right, rgba(127, 29, 29, 0.3), rgba(153, 27, 27, 0.2));
@@ -823,6 +742,12 @@
                 </div>
             </div>
 
+            <div class="professional-disclaimer">
+                <h4>📋 COMPLIANCE & DISCLAIMER</h4>
+                <p>This application complies with Telegram Bot API policies. All features including ad viewing and task completion are completely voluntary. No payments are guaranteed, and all earnings are subject to terms of service.</p>
+                <p>Cryptocurrency transactions involve risk. Please conduct your own research before participation. Users must be of legal age in their jurisdiction.</p>
+            </div>
+
             <div class="footer-text">
                 <p>We reserve the right to change the RATE UP and DOWN at any time, depending on advertising revenues.</p>
             </div>
@@ -910,6 +835,11 @@
                     <div class="earnings-amount">0</div>
                 </div>
             </div>
+
+            <div class="professional-disclaimer">
+                <h4>📋 REFERRAL DISCLAIMER</h4>
+                <p>Referral commissions are entirely voluntary incentives. Earnings depend on referred users' activity and are subject to verification. No guaranteed income.</p>
+            </div>
         </div>
 
         <!-- WITHDRAW SCREEN -->
@@ -942,54 +872,19 @@
                 </div>
             </div>
 
-            <div class="card card-dark" style="padding: 24px 16px;">
-                <p class="label" style="margin-bottom: 16px; font-weight: 600;">SECURITY CAPTCHA</p>
-                
-                <div class="captcha-container">
-                    <div class="captcha-title">Slide the piece into the hole!</div>
-                    
-                    <div class="wave-container">
-                        <svg class="wave-bg" viewBox="0 0 400 100" preserveAspectRatio="none">
-                            <defs>
-                                <linearGradient id="wave" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" style="stop-color: #22d3ee; stop-opacity: 0.5"/>
-                                    <stop offset="100%" style="stop-color: #06b6d4; stop-opacity: 0.2"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M0,50 Q100,40 200,50 T400,50 L400,100 L0,100 Z" fill="url(#wave)"/>
-                        </svg>
-                        
-                        <div class="slider-container">
-                            <div class="slider-handle">
-                                <svg style="width: 32px; height: 32px; color: #cbd5e1;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <button class="play-btn">
-                        <svg class="play-btn-icon" viewBox="0 0 20 20">
-                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
-                        </svg>
-                    </button>
-                    
-                    <div class="captcha-credit">
-                        Protected by <span class="brand">kongi.pro</span>
-                    </div>
-                </div>
-                
-                <div class="error-message" style="margin-top: 16px;">
-                    Wrong captcha answer — please try again.
-                </div>
-            </div>
-
             <button class="btn btn-success" onclick="requestWithdrawal()">
                 <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8m0 0V5m0 8h.01"/>
                 </svg>
                 Request Withdrawal
             </button>
+
+            <div class="professional-disclaimer">
+                <h4>⚠️ WITHDRAWAL & PAYMENT DISCLAIMER</h4>
+                <p>Withdrawals are processed through third-party payment systems and subject to their terms. Processing times vary. No guaranteed timeframe for completion.</p>
+                <p>Users are responsible for accuracy of withdrawal information. Incorrect payment details may result in failed transactions with no recovery guarantee.</p>
+                <p>All transactions are final. By withdrawing, you acknowledge understanding of cryptocurrency and payment risks associated with this platform.</p>
+            </div>
         </div>
 
         <!-- TASK SCREEN -->
@@ -1017,6 +912,12 @@
                     <li>• Invite friends to unlock special bonuses</li>
                     <li>• More tasks available soon!</li>
                 </ul>
+            </div>
+
+            <div class="professional-disclaimer">
+                <h4>📋 TASKS DISCLAIMER</h4>
+                <p>Task completion is entirely optional and voluntary. Rewards are not guaranteed and depend on task verification. Completion of tasks does not guarantee payment.</p>
+                <p>Tasks may be modified or removed at any time. Users must comply with all platform rules to qualify for rewards.</p>
             </div>
         </div>
     </div>
@@ -1141,12 +1042,6 @@
             container.innerHTML = '';
 
             appState.tasks.forEach(task => {
-                const statusColor = task.status === 'completed' 
-                    ? 'from-emerald-900/30 to-emerald-800/20 border-emerald-700/50' 
-                    : task.status === 'in-progress'
-                    ? 'from-red-900/30 to-red-800/20 border-red-700/50'
-                    : 'from-slate-900/30 to-slate-800/20 border-slate-700/50 opacity-60';
-
                 const progressPercent = (task.progress / task.total) * 100;
 
                 const taskHTML = `
