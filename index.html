@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGB Money - Earn Crypto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 100px;
+            padding-top: 24px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .header-btn:hover {
+            background-color: rgba(100, 116, 139, 0.4);
+        }
+
+        /* Cards */
+        .card {
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+
+        .card-banner {
+            background: linear-gradient(to right, rgba(127, 29, 29, 0.3), rgba(153, 27, 27, 0.2));
+            border-color: rgba(159, 18, 57, 0.5);
+        }
+
+        .card-banner h3 {
+            color: #fca5a5;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-banner p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-banner .yellow {
+            color: #fbbf24;
+        }
+
+        .card-balance {
+            background: linear-gradient(to bottom right, rgba(127, 29, 29, 0.3), rgba(153, 27, 27, 0.2));
+            border-color: rgba(159, 18, 57, 0.5);
+            padding: 24px 16px;
+        }
+
+        .card-balance .label {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .card-balance .balance {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ef4444;
+            margin-bottom: 8px;
+        }
+
+        .card-balance .usd {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .card-dark {
+            background: rgba(30, 41, 59, 0.4);
+            border-color: rgba(71, 85, 105, 0.5);
+        }
+
+        .card-success {
+            background: rgba(5, 46, 22, 0.3);
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .card-success .check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #22c55e;
+            border-radius: 50%;
+            color: white;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .card-success .content {
+            display: flex;
+            gap: 12px;
+        }
+
+        .card-success .content > div {
+            flex: 1;
+        }
+
+        .card-success p {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .card-success .text1 {
+            color: #86efac;
+        }
+
+        .card-success .text2 {
+            color: #6ee7b7;
+        }
+
+        /* Activity Progress */
+        .activity-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #334155;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ef4444, #dc2626);
+            width: 1%;
+            transition: width 0.3s ease;
+        }
+
+        .remaining {
+            color: #cbd5e1;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .watched {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #dc2626, #991b1b);
+            color: white;
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #b91c1c, #7f1d1d);
+            box-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, #059669, #047857);
+            color: white;
+            box-shadow: 0 0 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(to right, #047857, #065f46);
+        }
+
+        .btn-secondary {
+            background: rgba(51, 65, 85, 0.4);
+            color: white;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(51, 65, 85, 0.6);
+        }
+
+        .play-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .disclaimer-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            color: #eab308;
+            margin-top: 4px;
+        }
+
+        .disclaimer-content h4 {
+            color: #fcd34d;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .disclaimer-content p {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Footer Text */
+        .footer-text {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 24px;
+            padding: 0 16px;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 15, 30, 0.95), rgba(26, 26, 46, 0.85));
+            border-top: 1px solid rgba(159, 18, 57, 0.3);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-around;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+            transition: all 0.2s;
+            gap: 4px;
+        }
+
+        .nav-item.active {
+            background: rgba(220, 38, 38, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .nav-item:hover {
+            color: #cbd5e1;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Invite Screen */
+        .referral-link-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .referral-input {
+            flex: 1;
+            background: rgba(51, 65, 85, 0.5);
+            color: #cbd5e1;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .copy-btn {
+            padding: 12px 16px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background: #dc2626;
+        }
+
+        .copy-btn.copied {
+            background: #22c55e;
+        }
+
+        /* Qualification Progress */
+        .qualification-progress {
+            margin-top: 16px;
+        }
+
+        .qualification-text {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .qualification-text strong {
+            font-weight: 600;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 8px;
+        }
+
+        .progress-text {
+            color: #64748b;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .locked-badge {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fcd34d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Earnings List */
+        .earnings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .earnings-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .earnings-amount {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .earnings-pending {
+            color: #64748b;
+        }
+
+        .earnings-released {
+            color: #86efac;
+        }
+
+        .earnings-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Withdraw Screen */
+        .info-row {
+            margin-bottom: 16px;
+        }
+
+        .info-label {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .info-value.balance {
+            color: #ef4444;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .info-value.min-amount {
+            color: #ef4444;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            background: rgba(51, 65, 85, 0.5);
+            color: #cbd5e1;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .input-field::placeholder {
+            color: #64748b;
+        }
+
+        .available-text {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Captcha */
+        .captcha-container {
+            background: linear-gradient(to bottom, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            border-radius: 8px;
+            padding: 24px 16px;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+
+        .captcha-title {
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .wave-container {
+            background: linear-gradient(to bottom, rgba(20, 184, 166, 0.2), rgba(15, 23, 42, 0.5));
+            border-radius: 8px;
+            padding: 24px 16px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wave-bg {
+            position: absolute;
+            opacity: 0.2;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 64px;
+            background: rgba(51, 65, 85, 0.3);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .slider-handle {
+            position: absolute;
+            left: 32px;
+            width: 80px;
+            height: 64px;
+            background: linear-gradient(to bottom, #334155, #1e293b);
+            border: 2px solid #475569;
+            border-radius: 8px;
+            cursor: grab;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.1s;
+        }
+
+        .slider-handle:active {
+            cursor: grabbing;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(to bottom, #14b8a6, #0d9488);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px auto;
+            transition: all 0.2s;
+        }
+
+        .play-btn:hover {
+            background: linear-gradient(to bottom, #0d9488, #0f766e);
+        }
+
+        .play-btn-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .captcha-credit {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .captcha-credit .brand {
+            color: #14b8a6;
+        }
+
+        .error-message {
+            background: rgba(127, 29, 29, 0.3);
+            border: 1px solid rgba(159, 18, 57, 0.5);
+            border-radius: 8px;
+            padding: 12px;
+            color: #fca5a5;
+            font-size: 14px;
+        }
+
+        /* Task Screen */
+        .task-card {
+            background: linear-gradient(to bottom right, rgba(127, 29, 29, 0.3), rgba(153, 27, 27, 0.2));
+            border: 1px solid rgba(159, 18, 57, 0.5);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .task-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .task-title {
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .task-description {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .task-reward {
+            font-weight: bold;
+            font-size: 14px;
+            color: #ef4444;
+        }
+
+        .task-progress {
+            margin-bottom: 12px;
+        }
+
+        .task-progress-bar {
+            height: 8px;
+            background: rgba(51, 65, 85, 0.5);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .task-progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ef4444, #dc2626);
+            width: 40%;
+            transition: width 0.3s ease;
+        }
+
+        .task-progress-text {
+            color: #64748b;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .task-action-btn {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .task-action-claim {
+            background: #ef4444;
+            color: white;
+        }
+
+        .task-action-claim:hover {
+            background: #dc2626;
+        }
+
+        .task-action-completed {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .task-action-locked {
+            background: rgba(51, 65, 85, 0.3);
+            color: #64748b;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+        }
+
+        .tips-box {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 32px;
+        }
+
+        .tips-title {
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HOME SCREEN -->
+        <div id="home-screen" class="screen active">
+            <div class="header">
+                <h1>Earn DGB Money...</h1>
+                <button class="header-btn">☰</button>
+            </div>
+
+            <div class="card card-banner">
+                <h3>DAILY CRAZY RED BONUS</h3>
+                <p class="yellow">you will automatically receive it in your balance</p>
+                <p>1 ad view necessary (2 viewed) +0.00010000 DGB</p>
+            </div>
+
+            <div class="card card-balance">
+                <div class="label">BALANCE</div>
+                <div class="balance" id="balance-display">0.15000000</div>
+                <div class="usd">≈ $0.00038058</div>
+            </div>
+
+            <div class="card card-dark">
+                <div class="label" style="margin-bottom: 16px;">TODAY'S ACTIVITY</div>
+                <div class="activity-content">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="remaining" id="remaining-count">149 remaining</div>
+                </div>
+                <div class="watched" id="watched-count">1 watched</div>
+            </div>
+
+            <div class="card card-success">
+                <div class="content">
+                    <div class="check">✓</div>
+                    <div>
+                        <p class="text1">+0.15000000 DGB credited! Balance:</p>
+                        <p class="text2">0.15000000 DGB</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="watchAd()">
+                <svg class="play-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                </svg>
+                Watch Ad (+0.15000000 DGB)
+            </button>
+
+            <div class="disclaimer">
+                <svg class="disclaimer-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                </svg>
+                <div class="disclaimer-content">
+                    <h4>WATCHING ADS IS OPTIONAL</h4>
+                    <p>You can earn DGB through other methods. Ads provide bonus rewards but are not required.</p>
+                </div>
+            </div>
+
+            <div class="footer-text">
+                <p>We reserve the right to change the RATE UP and DOWN at any time, depending on advertising revenues.</p>
+            </div>
+        </div>
+
+        <!-- INVITE SCREEN -->
+        <div id="invite-screen" class="screen">
+            <div class="header">
+                <h1>Invite Friends</h1>
+                <button class="header-btn">☰</button>
+            </div>
+
+            <div class="card card-banner">
+                <h3>Earn 10% commission</h3>
+                <p>on their ad views</p>
+            </div>
+
+            <div class="card card-dark">
+                <p class="label" style="margin-bottom: 16px;">YOUR REFERRAL LINK</p>
+                <div class="referral-link-container">
+                    <input type="text" class="referral-input" value="https://t.me/dgbparadisebot/dgbpara" readonly>
+                    <button class="copy-btn" onclick="copyReferralLink()">
+                        <svg style="width: 18px; height: 18px;" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 3a1 1 0 011-1h2a1 1 0 011 1v1h2a2 2 0 012 2v2h1a1 1 0 110 2h-1v2h1a1 1 0 110 2h-1v2a2 2 0 01-2 2h-2v1a1 1 0 11-2 0v-1H9a2 2 0 01-2-2v-2H6a1 1 0 110-2h1V9H6a1 1 0 010-2h1V5a2 2 0 012-2h2V3z"/>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn btn-primary">
+                <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C9.824 10.938 11.8 9 14.5 9c3.866 0 7 3.134 7 7s-3.134 7-7 7c-2.7 0-4.676-1.938-5.816-4.342m-4.696-6.303c-.591.378-1.451.42-2.042.048C1.444 10.144 0 8.576 0 6.545 0 4.063 2.015 2 4.5 2c1.925 0 3.645 1.027 4.584 2.568m10.317 6.09a7 7 0 01.95 3.743M9.971 15.74a7 7 0 01-.95-3.743m7.848 -1.038a7 7 0 00.95-3.743m0 1.036a7 7 0 01-.95 3.743"/>
+                </svg>
+                Share on Telegram
+            </button>
+
+            <div class="card card-dark">
+                <p class="label" style="margin-bottom: 16px;">QUALIFICATION PROGRESS</p>
+                <p class="qualification-text">Get 3 friends to each watch <strong>500 ads</strong> to unlock your commission.</p>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <p class="progress-text">0 / 3 qualified</p>
+
+                <div class="locked-badge">
+                    🔒 Locked – need 3 more qualified friends
+                </div>
+            </div>
+
+            <div class="card card-dark">
+                <p class="label" style="margin-bottom: 16px;">REFERRAL EARNINGS</p>
+
+                <div class="earnings-item">
+                    <div class="earnings-label">
+                        <svg class="earnings-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        Pending (locked)
+                    </div>
+                    <div class="earnings-amount earnings-pending">0.00000000 DGB</div>
+                </div>
+
+                <div class="earnings-item" style="border-color: rgba(34, 197, 94, 0.5); background: rgba(5, 46, 22, 0.2);">
+                    <div class="earnings-label">
+                        <svg class="earnings-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        Released (in your balance)
+                    </div>
+                    <div class="earnings-amount earnings-released">0.00000000 DGB</div>
+                </div>
+
+                <div class="earnings-item">
+                    <div class="earnings-label">
+                        <svg class="earnings-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                            <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"/>
+                        </svg>
+                        Total invited
+                    </div>
+                    <div class="earnings-amount">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WITHDRAW SCREEN -->
+        <div id="withdraw-screen" class="screen">
+            <div class="header">
+                <h1>Withdraw</h1>
+                <button class="header-btn">☰</button>
+            </div>
+
+            <div class="card card-dark">
+                <div class="info-row">
+                    <div class="info-label">Balance</div>
+                    <div class="info-value balance" id="withdraw-balance">0.15000000</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Payout email</div>
+                    <div class="info-value">matthewdibojoel@gmail.com</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Min. amount</div>
+                    <div class="info-value min-amount">2.50 DGB</div>
+                </div>
+            </div>
+
+            <div class="card card-dark">
+                <div class="input-group">
+                    <label class="input-label">Withdrawal Amount</label>
+                    <input type="number" class="input-field" placeholder="Enter amount in DGB" id="withdraw-amount">
+                    <div class="available-text">Available: 0.15000000 DGB</div>
+                </div>
+            </div>
+
+            <div class="card card-dark" style="padding: 24px 16px;">
+                <p class="label" style="margin-bottom: 16px; font-weight: 600;">SECURITY CAPTCHA</p>
+                
+                <div class="captcha-container">
+                    <div class="captcha-title">Slide the piece into the hole!</div>
+                    
+                    <div class="wave-container">
+                        <svg class="wave-bg" viewBox="0 0 400 100" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="wave" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color: #22d3ee; stop-opacity: 0.5"/>
+                                    <stop offset="100%" style="stop-color: #06b6d4; stop-opacity: 0.2"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0,50 Q100,40 200,50 T400,50 L400,100 L0,100 Z" fill="url(#wave)"/>
+                        </svg>
+                        
+                        <div class="slider-container">
+                            <div class="slider-handle">
+                                <svg style="width: 32px; height: 32px; color: #cbd5e1;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="play-btn">
+                        <svg class="play-btn-icon" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="captcha-credit">
+                        Protected by <span class="brand">kongi.pro</span>
+                    </div>
+                </div>
+                
+                <div class="error-message" style="margin-top: 16px;">
+                    Wrong captcha answer — please try again.
+                </div>
+            </div>
+
+            <button class="btn btn-success" onclick="requestWithdrawal()">
+                <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8m0 0V5m0 8h.01"/>
+                </svg>
+                Request Withdrawal
+            </button>
+        </div>
+
+        <!-- TASK SCREEN -->
+        <div id="task-screen" class="screen">
+            <div class="header">
+                <h1>Daily Tasks</h1>
+                <button class="header-btn">☰</button>
+            </div>
+
+            <div class="card card-banner">
+                <p class="label" style="margin-bottom: 8px; color: #94a3b8;">TOTAL POTENTIAL REWARDS</p>
+                <h2 style="font-size: 32px; font-weight: bold; color: #ef4444; margin-bottom: 8px;">8.75 DGB</h2>
+                <p style="color: #94a3b8; font-size: 12px;">Complete all tasks to earn maximum rewards</p>
+            </div>
+
+            <div id="tasks-container">
+                <!-- Tasks will be populated by JavaScript -->
+            </div>
+
+            <div class="tips-box">
+                <h3 class="tips-title">💡 Tips</h3>
+                <ul class="tips-list">
+                    <li>• Complete tasks in order to unlock bonus rewards</li>
+                    <li>• Daily tasks reset every 24 hours</li>
+                    <li>• Invite friends to unlock special bonuses</li>
+                    <li>• More tasks available soon!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <button class="nav-item active" onclick="switchScreen('home-screen', this)">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+            </svg>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="switchScreen('withdraw-screen', this)">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+            </svg>
+            <span class="nav-label">Withdraw</span>
+        </button>
+        <button class="nav-item" onclick="switchScreen('invite-screen', this)">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v2h8v-2zM16 15v2h2v-2z"/>
+            </svg>
+            <span class="nav-label">Invite</span>
+        </button>
+        <button class="nav-item" onclick="switchScreen('task-screen', this)">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 3.062v6.372a3.066 3.066 0 01-2.812 3.062 3.066 3.066 0 01-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 01-1.745-.723 3.066 3.066 0 01-2.812-3.062V6.517a3.066 3.066 0 012.812-3.062zM9 11a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"/>
+            </svg>
+            <span class="nav-label">Task</span>
+        </button>
+    </div>
+
+    <script>
+        // State Management
+        let appState = {
+            balance: 0.15,
+            todayActivity: 1,
+            watched: 2,
+            tasks: [
+                { id: 1, title: 'Watch 5 Ads', description: 'Watch 5 ads to earn your reward', reward: 0.25, progress: 2, total: 5, completed: false, status: 'in-progress' },
+                { id: 2, title: 'Invite 1 Friend', description: 'Invite a friend to earn bonus DGB', reward: 0.50, progress: 0, total: 1, completed: false, status: 'locked' },
+                { id: 3, title: 'Daily Login Streak', description: 'Login for 7 consecutive days', reward: 1.00, progress: 3, total: 7, completed: false, status: 'in-progress' },
+                { id: 4, title: 'First Withdrawal', description: 'Complete your first withdrawal', reward: 2.00, progress: 0, total: 1, completed: false, status: 'locked' },
+                { id: 5, title: 'Refer 5 Friends', description: 'Successfully refer 5 friends', reward: 5.00, progress: 0, total: 5, completed: false, status: 'locked' }
+            ]
+        };
+
+        // Switch Screen Function
+        function switchScreen(screenId, button) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            document.getElementById(screenId).classList.add('active');
+            button.classList.add('active');
+
+            if (screenId === 'task-screen') {
+                renderTasks();
+            }
+        }
+
+        // Watch Ad Function
+        function watchAd() {
+            const adReward = 0.15;
+            appState.balance += adReward;
+            appState.watched += 1;
+            appState.todayActivity += 1;
+
+            // Update displays
+            document.getElementById('balance-display').textContent = appState.balance.toFixed(8);
+            document.getElementById('withdraw-balance').textContent = appState.balance.toFixed(8);
+            document.getElementById('watched-count').textContent = appState.watched + ' watched';
+            document.getElementById('remaining-count').textContent = (150 - appState.todayActivity) + ' remaining';
+
+            // Update progress bar
+            const progress = (appState.todayActivity / 150) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+
+            // Show animation
+            alert(`+${adReward.toFixed(8)} DGB earned!\nNew Balance: ${appState.balance.toFixed(8)} DGB`);
+        }
+
+        // Copy Referral Link
+        function copyReferralLink() {
+            const link = 'https://t.me/dgbparadisebot/dgbpara';
+            navigator.clipboard.writeText(link);
+
+            const btn = event.target.closest('.copy-btn');
+            btn.textContent = 'Copied';
+            btn.classList.add('copied');
+
+            setTimeout(() => {
+                btn.innerHTML = '<svg style="width: 18px; height: 18px;" fill="currentColor" viewBox="0 0 20 20"><path d="M8 3a1 1 0 011-1h2a1 1 0 011 1v1h2a2 2 0 012 2v2h1a1 1 0 110 2h-1v2h1a1 1 0 110 2h-1v2a2 2 0 01-2 2h-2v1a1 1 0 11-2 0v-1H9a2 2 0 01-2-2v-2H6a1 1 0 110-2h1V9H6a1 1 0 010-2h1V5a2 2 0 012-2h2V3z"/></svg>Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        }
+
+        // Request Withdrawal
+        function requestWithdrawal() {
+            const amount = document.getElementById('withdraw-amount').value;
+
+            if (!amount || parseFloat(amount) < 2.5) {
+                alert('Minimum withdrawal amount is 2.50 DGB');
+                return;
+            }
+
+            if (parseFloat(amount) > appState.balance) {
+                alert('Insufficient balance');
+                return;
+            }
+
+            alert('Withdrawal request submitted!');
+            document.getElementById('withdraw-amount').value = '';
+        }
+
+        // Render Tasks
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            container.innerHTML = '';
+
+            appState.tasks.forEach(task => {
+                const statusColor = task.status === 'completed' 
+                    ? 'from-emerald-900/30 to-emerald-800/20 border-emerald-700/50' 
+                    : task.status === 'in-progress'
+                    ? 'from-red-900/30 to-red-800/20 border-red-700/50'
+                    : 'from-slate-900/30 to-slate-800/20 border-slate-700/50 opacity-60';
+
+                const progressPercent = (task.progress / task.total) * 100;
+
+                const taskHTML = `
+                    <div class="task-card" style="background: linear-gradient(135deg, rgba(127, 29, 29, 0.3) 0%, rgba(153, 27, 27, 0.2) 100%); ${task.status === 'completed' ? 'border-color: rgba(34, 197, 94, 0.5); background: linear-gradient(135deg, rgba(5, 46, 22, 0.3) 0%, rgba(5, 46, 22, 0.2) 100%);' : 'border-color: rgba(159, 18, 57, 0.5);'}">
+                        <div class="task-header">
+                            <div style="display: flex; align-items: flex-start;">
+                                <svg class="task-icon" fill="currentColor" viewBox="0 0 20 20" style="color: ${task.status === 'completed' ? '#86efac' : task.status === 'in-progress' ? '#fcd34d' : '#64748b'}">
+                                    ${task.status === 'completed' 
+                                        ? '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>'
+                                        : task.status === 'in-progress'
+                                        ? '<path d="M9.49 5.12c.357-.9 1.515-.9 1.872 0l.975 2.456h2.586c.954 0 1.35 1.237.588 1.81l-2.091 1.519.974 2.457c.357.9-.755 1.688-1.54 1.118l-2.091-1.52-2.091 1.52c-.784.57-1.898-.219-1.54-1.118l.974-2.457-2.091-1.519c-.762-.573-.366-1.81.588-1.81h2.586l.975-2.456z"/>'
+                                        : '<path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v2h8v-2z"/>'
+                                    }
+                                </svg>
+                                <div style="margin-left: 12px;">
+                                    <div class="task-title">${task.title}</div>
+                                    <div class="task-description">${task.description}</div>
+                                </div>
+                            </div>
+                            <div class="task-reward">+${task.reward.toFixed(2)} DGB</div>
+                        </div>
+
+                        <div class="task-progress">
+                            <div class="task-progress-bar">
+                                <div class="task-progress-fill" style="width: ${progressPercent}%; background: ${task.status === 'completed' ? 'linear-gradient(to right, #86efac, #34d399)' : 'linear-gradient(to right, #ef4444, #dc2626)'}"></div>
+                            </div>
+                            <div class="task-progress-text">${task.progress} / ${task.total}</div>
+                        </div>
+
+                        <button class="task-action-btn task-action-${task.status}" onclick="completeTask(${task.id})">
+                            ${task.status === 'completed' 
+                                ? '✓ Completed' 
+                                : task.status === 'in-progress' 
+                                ? 'Claim Reward' 
+                                : '🔒 Locked'}
+                        </button>
+                    </div>
+                `;
+
+                container.innerHTML += taskHTML;
+            });
+        }
+
+        // Complete Task
+        function completeTask(taskId) {
+            const task = appState.tasks.find(t => t.id === taskId);
+            if (task && task.status === 'in-progress') {
+                task.completed = true;
+                task.status = 'completed';
+                task.progress = task.total;
+                renderTasks();
+                alert(`Task completed! +${task.reward.toFixed(2)} DGB earned!`);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTasks();
+        });
+    </script>
+</body>
+</html>
